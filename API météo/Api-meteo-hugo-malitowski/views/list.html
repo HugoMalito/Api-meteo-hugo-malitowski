@@ -1,0 +1,25 @@
+{{define "list"}}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Liste des Communes</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <h1>Liste des Communes</h1>
+  <ul class="grid">
+    {{range .}}
+      <li class="card">
+        <a href="/commune/{{.ID}}">
+          <img src="{{.Sprites.Regular}}" alt="{{.Name.Fr}}">
+          <span>#{{.ID}} {{.Name.Fr}}</span>
+        </a>
+      </li>
+    {{else}}
+      <li>Aucune commune à afficher.</li>
+    {{end}}
+  </ul>
+</body>
+</html>
+{{end}}
